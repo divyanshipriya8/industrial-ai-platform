@@ -10,3 +10,6 @@ Day 7: RandomForest model use kiya confidence ke liye
 - [90, 5, 30] -> OK
 - [95, 3, 30] -> FAIL
 - [98, 8, 30] -> FAIL
+## Day 8 - Graph
+Temperature badhne par machine FAIL hoti hai.
+![Graph](graph.png)
