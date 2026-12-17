@@ -23,3 +23,8 @@ Industrial AI Platform - Predictive Maintenance for Factoriess
 ## Day 17 - History save karna
 ## Day 18 - OK vs FAIL graph## Day 19 - README final
 ## Day 20 - Final test, project complete
+## ▶️ How to Run
+
+```bash
+python main.py
+```
