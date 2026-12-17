@@ -13,3 +13,7 @@ Day 7: RandomForest model use kiya confidence ke liye
 ## Day 8 - Graph
 Temperature badhne par machine FAIL hoti hai.
 ![Graph](graph.png)
+## Day 9 - User Input Prediction
+User khud Temperature, Vibration, Pressure daalta hai.
+Garam machine par FAIL, thandi par OK aata hai.
+File: day9_prediction/predict.py
