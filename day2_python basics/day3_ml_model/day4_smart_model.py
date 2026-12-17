@@ -21,4 +21,4 @@ print("Smart Machine seekh gayi!")
 
 tests = [[70,3,30],[95,3,30],[70,9,30],[80,5,40]]
 for t in tests:
-    print(t, "->", model.predict([t])[0])
+    print(t, "->", model.predict([t])[0])s
