@@ -1,0 +1,26 @@
+from sklearn.ensemble import RandomForestClassifier
+import pickle
+
+# Temperature, Vibration, Pressure
+X = [
+	[60, 1, 20],
+	[70, 1, 20],
+	[80, 2, 25],
+	[85, 2, 25],
+	[90, 5, 30],
+	[95, 3, 30],
+	[98, 8, 30],
+	[100, 9, 35],
+]
+y = ["OK", "OK", "OK", "OK", "OK", "FAIL", "FAIL", "FAIL"]
+
+model = RandomForestClassifier()
+model.fit(X, y)
+
+with open("model.pkl", "wb") as f:
+	pickle.dump(model, f)
+
+test = [[98, 8, 30]]
+print("Prediction:", model.predict(test)[0])
+print("Confidence:", model.predict_proba(test))
+print("Day 7 wala model save ho gaya!")
