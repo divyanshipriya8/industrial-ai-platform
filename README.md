@@ -1,3 +1,16 @@
+# 🏭 Industrial AI Platform
+### Machine kharab hone se pehle bata dene wala AI system
+
+> Temperature, Vibration aur Pressure dekh ke AI bolta hai machine **OK** hai ya **FAIL** hogi.
+
+| Cheez | Detail |
+|---|---|
+| Model | Random Forest |
+| Accuracy | 100% |
+| Total Days | 30 Days Project |
+| Language | Python |
+
+---
 # AssetMind
 Industrial AI Platform - Predictive Maintenance for Factoriess
 ## Day 10 - Accuracy 100%
