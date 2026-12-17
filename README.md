@@ -8,4 +8,5 @@ Industrial AI Platform - Predictive Maintenance for Factoriess
 ## Day 15 - Alert system
 ## Day 16 - 5 machine ek saath check
 ## Day 17 - History save karna
-## Day 18 - OK vs FAIL graph
+## Day 18 - OK vs FAIL graph## Day 19 - README final
+## Day 20 - Final test, project complete
