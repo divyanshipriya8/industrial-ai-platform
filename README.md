@@ -23,8 +23,20 @@ Industrial AI Platform - Predictive Maintenance for Factoriess
 ## Day 17 - History save karna
 ## Day 18 - OK vs FAIL graph## Day 19 - README final
 ## Day 20 - Final test, project complete
+## ✨ Features
+
+- 🏭 Machine health monitoring
+- 🌡️ Temperature and sensor data checking
+- ⚠️ Early warning before machine failure
+- 📊 Data report and graph visualization
+
 ## ▶️ How to Run
 
 ```bash
 python main.py
 ```
+## 🛠️ Tech Stack
+
+- 🐍 Python
+- 💻 VS Code
+- 🐙 Git & GitHub
