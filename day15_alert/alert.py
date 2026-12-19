@@ -5,4 +5,4 @@ if temp > 93:
 elif temp > 85:
     print("Dhyan do, machine garam ho rahi hai")
 else:
-    print("Sab thik hai, machine OK hai")100
+    print("Sab thik hai, machine OK hai")
