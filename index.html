@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial AI Platform | Divyanshi Priya</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 Figtree,system-ui,sans-serif;background:#0f1226;color:#eef0fb}
+.wrap{max-width:980px;margin:auto;padding:24px 20px 48px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 28px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem}
+.live{background:#ff5c7a;color:#fff;font-weight:700;padding:5px 14px;border-radius:99px;font-size:.85rem;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.55}}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.05}
+h1 span{color:#ffd84d}
+.sub{color:#b0b5d4;max-width:38em;margin:16px 0 28px;font-size:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat,.card{background:#1a1e3d;border:1px solid #2c3160;border-radius:16px;padding:20px}
+.stat b{font-size:1.9rem;display:block;font-family:'Bricolage Grotesque',sans-serif}
+.stat span{color:#b0b5d4;font-size:.9rem}
+canvas{width:100%;height:220px;display:block}
+label{font-weight:700;display:block;margin:18px 0 8px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #454b7d;background:#0f1226;color:#fff;font-size:16px}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:10px;background:#ffd84d;color:#1b1f3b;font-weight:800;font-size:17px;cursor:pointer}
+#alert{margin-top:16px;padding:16px;border-radius:12px;display:none;font-weight:600}
+.danger{background:#3d1420;border:2px solid #ff5c7a}
+.safe{background:#0f2e22;border:2px solid #3ddc97}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.grid h3{font-family:'Bricolage Grotesque',sans-serif;margin-bottom:6px}
+.grid p{color:#b0b5d4;font-size:.95rem}
+footer{color:#8b91b8;margin-top:32px;text-align:center}
+a{color:#ffd84d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">⚙️ Industrial AI</div><div class="live">● LIVE MONITORING</div></nav>
+<h1>Factory sensors,<br><span>watched by AI.</span></h1>
+<p class="sub">This platform reads machine sensor data, detects sudden jumps in seconds, and raises an alert before a small fault becomes a big breakdown.</p>
+
+<div class="stats">
+<div class="stat"><b id="avg">-</b><span>Average reading</span></div>
+<div class="stat"><b id="jump">-</b><span>Biggest jump</span></div>
+<div class="stat"><b id="change">-</b><span>Percentage change</span></div>
+<div class="stat"><b id="trend">-</b><span>Overall trend</span></div>
+</div>
+
+<div class="card">
+<canvas id="chart" width="900" height="220"></canvas>
+<label>Enter sensor readings</label>
+<input id="data" value="50, 52, 51, 53, 52, 90, 92, 91">
+<button onclick="run()">Analyse Sensor Data</button>
+<div id="alert"></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>🚨 Jump Detection</h3><p>Catches sudden spikes that humans miss in raw numbers.</p></div>
+<div class="card"><h3>📊 Smart Average</h3><p>Shows the normal level of the machine at a glance.</p></div>
+<div class="card"><h3>📈 Trend Analysis</h3><p>Tells whether readings are rising or falling over time.</p></div>
+<div class="card"><h3>⚡ Instant Alerts</h3><p>Warns immediately when a jump crosses the safe limit.</p></div>
+</div>
+
+<footer>Built by <b>Divyanshi Priya</b> · <a href="https://github.com/divyanshipriya8/industrial-ai-platform">View source code</a></footer>
+</div>
+<script>
+function run(){
+  const v=document.getElementById('data').value.split(',').map(Number).filter(n=>!isNaN(n));
+  if(v.length<2)return;
+  let max=0,at=1;
+  for(let i=1;i<v.length;i++){const j=Math.abs(v[i]-v[i-1]);if(j>max){max=j;at=i;}}
+  document.getElementById('avg').textContent=(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1);
+  document.getElementById('jump').textContent=v[at-1]+' → '+v[at];
+  document.getElementById('change').textContent=((v[at]-v[at-1])/v[at-1]*100).toFixed(0)+'%';
+  document.getElementById('trend').textContent=v[v.length-1]>v[0]?'Rising 📈':'Falling 📉';
+  const a=document.getElementById('alert');a.style.display='block';
+  if(max>=20){a.className='danger';a.innerHTML='🚨 ALERT: Sudden jump from '+v[at-1]+' to '+v[at]+'. Please check the machine immediately.';}
+  else{a.className='safe';a.innerHTML='✅ All readings are normal. No dangerous jump detected.';}
+  const c=document.getElementById('chart'),x=c.getContext('2d');
+  x.clearRect(0,0,900,220);
+  const hi=Math.max(...v)*1.15,lo=Math.min(...v)*0.8;
+  x.strokeStyle='#ffd84d';x.lineWidth=4;x.beginPath();
+  v.forEach((n,i)=>{const px=30+i*(840/(v.length-1)),py=200-((n-lo)/(hi-lo))*180;i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.stroke();
+  v.forEach((n,i)=>{const px=30+i*(840/(v.length-1)),py=200-((n-lo)/(hi-lo))*180;
+    x.fillStyle=(i===at&&max>=20)?'#ff5c7a':'#fff';x.beginPath();x.arc(px,py,7,0,7);x.fill();});
+}
+run();
+</script>
+</body>
+</html>
