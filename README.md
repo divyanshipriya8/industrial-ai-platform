@@ -1,42 +1,22 @@
 # 🏭 Industrial AI Platform
-### Machine kharab hone se pehle bata dene wala AI system
 
-> Temperature, Vibration aur Pressure dekh ke AI bolta hai machine **OK** hai ya **FAIL** hogi.
+A live dashboard that monitors factory sensor data and raises an alert before a small problem becomes a breakdown.
 
-| Cheez | Detail |
-|---|---|
-| Model | Random Forest |
-| Accuracy | 100% |
-| Total Days | 30 Days Project |
-| Language | Python |
+## ▶️ Live Demo
+https://industrial-ai-platform-omega.vercel.app
 
----
-# AssetMind
-Industrial AI Platform - Predictive Maintenance for Factoriess
-## Day 10 - Accuracy 100%
-## Day 11 - CSV file me 100 machine ka data
-## Day 12 - Ganda data saaf karna
-## Day 13 - Vibration sabse important hai
-## Day 14 - Result file me save
-## Day 15 - Alert system
-## Day 16 - 5 machine ek saath check
-## Day 17 - History save karna
-## Day 18 - OK vs FAIL graph## Day 19 - README final
-## Day 20 - Final test, project complete
 ## ✨ Features
+- 🌡️ Machine health monitoring with sensor data
+- 📈 Detects sudden jumps, averages and trends
+- 🚨 Early warning before machine failure
+- 📊 Result report and graph visualization
+- 🗂️ History saved for past checks
 
-- 🏭 Machine health monitoring
-- 🌡️ Temperature and sensor data checking
-- ⚠️ Early warning before machine failure
-- 📊 Data report and graph visualization
+## 🛠️ Tech Stack
+- 🐍 Python
+- 📊 Data analysis
+- 🌐 HTML, CSS, JavaScript
+- ▲ Deployed on Vercel
+- 🐙 Git and GitHub
 
 ## ▶️ How to Run
-
-```bash
-python main.py
-```
-## 🛠️ Tech Stack
-
-- 🐍 Python
-- 💻 VS Code
-- 🐙 Git & GitHub
